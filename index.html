@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVITHYA NANASALA | නවිත්‍යා නැනසල - Galle</title>
+  <meta name="description" content="Smart MCQ Learning Portal, EduPub Sri Lanka Syllabus (Grades 1-11), School Exam Papers, Student Ranks & Sri Lankan Teachers Directory in Galle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #f9a026;
+      --primary-dark: #d97706;
+      --brand-red: #b91c1c;
+      --cream: #fff5d6;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Outfit', 'Noto Sans Sinhala', sans-serif; }
+    body { background: var(--bg); color: var(--dark); min-height: 100vh; overflow-x: hidden; }
+    .tabular-nums { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .n-logo-box {
+      width: 42px; height: 42px; border-radius: 6px; overflow: hidden;
+      flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.25); background: #fff;
+    }
+
+    .public-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 12px 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px); color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand h1 { font-size: 1.05rem; color: #fff; letter-spacing: 0.2px; white-space: nowrap; }
+    .brand small { display: block; font-size: 0.72rem; color: #fcd34d; white-space: nowrap; }
+
+    .hero-landing {
+      min-height: 100vh; padding: 105px 24px 50px;
+      background: linear-gradient(135deg, #020617, #0f172a, #1e1b4b);
+      color: #fff; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+
+    .hero-content { max-width: 860px; position: relative; z-index: 2; animation: fadeUp 0.7s ease-out; }
+    .hero-kicker {
+      color: #fcd34d; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; letter-spacing: 0.02em;
+    }
+    .hero-content h2 { font-size: clamp(1.9rem, 4.3vw, 3.1rem); font-weight: 800; line-height: 1.2; margin-bottom: 14px; text-wrap: balance; }
+    .hero-content h2 span { color: var(--primary); }
+    .hero-content p { font-size: 1.02rem; color: #cbd5e1; max-width: 680px; margin: 0 auto 24px; line-height: 1.65; }
+    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
+
+    .btn-glow {
+      background: var(--primary); color: #0f172a; padding: 13px 28px; font-size: 0.98rem; font-weight: 700;
+      border: none; border-radius: 12px; cursor: pointer; transition: transform 0.2s;
+    }
+    .btn-glow:hover { transform: translateY(-2px); background: #fbbf24; }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28); color: #fff;
+      padding: 13px 28px; font-size: 0.98rem; font-weight: 600; border-radius: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+
+    .video-section {
+      max-width: 840px; width: 100%; z-index: 2; margin-bottom: 36px;
+      background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px);
+      border: 2px solid rgba(249, 160, 38, 0.45); border-radius: 18px;
+      padding: 16px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+    .video-title-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; font-size: 0.92rem; font-weight: 700; color: #fcd34d; }
+    .video-screen-wrap { position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: #020617; border: 1px solid rgba(255,255,255,0.1); }
+    #explainer-canvas { width: 100%; height: auto; display: block; cursor: pointer; }
+    .video-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 6px 4px; }
+    .v-btn { background: var(--primary); color: #111; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .v-progress { flex: 1; accent-color: var(--primary); cursor: pointer; }
+    .v-time { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #cbd5e1; }
+
+    .feature-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px; max-width: 960px; width: 100%; z-index: 2;
+    }
+    .f-card {
+      background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; padding: 22px; text-align: left; transition: 0.2s;
+    }
+    .f-card:hover { border-color: var(--primary); }
+    .f-card h4 { font-size: 1rem; margin-bottom: 6px; color: #fcd34d; }
+    .f-card p { font-size: 0.85rem; color: #cbd5e1; margin: 0; line-height: 1.5; }
+
+    .public-footer {
+      background: #020617; color: #cbd5e1; text-align: center; padding: 24px 16px;
+      border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.88rem; line-height: 1.7;
+    }
+
+    .workspace-nav {
+      background: #0f172a; color: #fff; padding: 12px 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      position: sticky; top: 0; z-index: 90; box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    }
+    .ws-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ws-tabs button {
+      background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; transition: 0.2s; white-space: nowrap;
+    }
+    .ws-tabs button.active, .ws-tabs button:hover { background: var(--primary); color: #111; font-weight: 700; }
+
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px 80px; }
+    .card {
+      background: var(--white); border-radius: 14px; padding: 24px; border: 1px solid #e2e8f0;
+      margin-bottom: 20px; animation: fadeUp 0.25s ease;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 18px; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #111; }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid #cbd5e1; color: var(--dark); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.88rem; }
+    .form-control { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+    .status-text { font-size: 0.8rem; font-weight: 700; }
+    .status-orange { color: #b45309; }
+    .status-green { color: #15803d; }
+    .status-red { color: #b91c1c; }
+
+    .timer-banner {
+      background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff;
+      padding: 16px 22px; border-radius: 12px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    }
+    .countdown-clock {
+      font-size: 1.75rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums;
+      background: rgba(249, 160, 38, 0.2); color: #fcd34d; padding: 6px 16px;
+      border-radius: 10px; border: 1px solid rgba(249, 160, 38, 0.5);
+    }
+    .lesson-book-page {
+      background: #fffdf5; border: 1px solid #fde68a;
+      padding: 24px; border-radius: 12px; margin-bottom: 18px; line-height: 1.75; max-height: 460px; overflow-y: auto;
+    }
+    .lesson-book-page h4 { color: #b45309; margin: 14px 0 6px; font-size: 1.04rem; }
+    .lesson-book-page ul { margin-left: 20px; margin-bottom: 10px; }
+
+    .subject-card-btn {
+      text-align: left; padding: 15px; border-radius: 12px; border: 1.5px solid #e2e8f0;
+      background: #fff; cursor: pointer; transition: 0.18s; width: 100%;
+    }
+    .subject-card-btn:hover:not(:disabled) { border-color: #94a3b8; }
+    .subject-card-btn.selected { border-color: #0f172a; background: #f8fafc; box-shadow: 0 0 0 1px #0f172a; }
+    .subject-card-btn.active-lock { border-color: var(--primary); background: #fffbeb; }
+    .subject-card-btn.cooldown-lock { border-color: #e2e8f0; background: #f1f5f9; color: #64748b; cursor: not-allowed; opacity: 0.85; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+    .option-btn {
+      text-align: left; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 10px;
+      background: #fff; cursor: pointer; font-size: 0.94rem; transition: 0.18s;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #fffbeb; }
+    .option-btn.correct { border-color: var(--success); background: #ecfdf5; color: #065f46; font-weight: 700; }
+    .option-btn.wrong { border-color: var(--danger); background: #fef2f2; color: #991b1b; font-weight: 700; }
+
+    .wrong-review-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; text-align: left; }
+    .wrong-review-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 14px; }
+    .wrong-item-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .wrong-ans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+    .wrong-ans-bad { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 8px 12px; color: #7f1d1d; font-size: 0.86rem; }
+    .wrong-ans-good { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 8px 12px; color: #064e3b; font-size: 0.86rem; }
+
+    .teacher-card {
+      border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; background: #fff;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: 0.2s;
+    }
+    .teacher-card:hover { border-color: var(--primary); }
+    .best-teacher-box {
+      background: linear-gradient(135deg, #fef2f2, #fff7ed);
+      border: 2px solid #f97316; border-radius: 14px; padding: 20px; margin-bottom: 20px;
+    }
+
+    .reg-paper {
+      background: var(--cream); border: 2px solid #f0dca0; border-radius: 8px;
+      padding: 30px; max-width: 850px; margin: 20px auto; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+    .reg-ref { text-align: right; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+    .reg-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; }
+    .reg-institute { display: flex; gap: 16px; align-items: flex-start; }
+    .reg-photo-box {
+      width: 150px; height: 150px; background: #ff7a00; border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; cursor: pointer; overflow: hidden; border-radius: 4px;
+    }
+    .reg-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .reg-title { text-align: center; font-size: 1.7rem; font-weight: 800; margin: 20px 0; }
+    .reg-section-bar { background: var(--primary); color: #111; font-weight: 700; padding: 7px 14px; margin: 18px 0 12px; width: 78%; }
+    .reg-row { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .reg-input { background: #e9e9ea; border: 1px solid #d4d4d8; padding: 8px 12px; border-radius: 4px; width: 100%; }
+    .signature-box { background: #fae29c; border: 1.5px dashed #b45309; border-radius: 6px; width: 280px; height: 85px; cursor: crosshair; display: block; margin-top: 8px; touch-action: none; }
+    .thumb-btn { font-size: 1.2rem; padding: 6px 12px; border-radius: 8px; border: 2px solid #cbd5e1; background: #fff; cursor: pointer; }
+    .thumb-btn.selected-up { border-color: var(--success); background: #dcfce7; }
+    .thumb-btn.selected-down { border-color: var(--danger); background: #fee2e2; }
+
+    @media (max-width: 680px) { .reg-row { grid-template-columns: 1fr; gap: 4px; } .reg-section-bar { width: 100%; } }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
+    .slip-thumb { width: 65px; height: 46px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 1px solid #ccc; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-content { background: #fff; border-radius: 14px; max-width: 520px; width: 100%; padding: 24px; max-height: 90vh; overflow-y: auto; position: relative; }
+    .modal-close { position: absolute; top: 12px; right: 14px; background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+
+    .toast-banner {
+      position: fixed; top: 76px; right: 20px; z-index: 1050;
+      padding: 12px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18); display: flex; align-items: center; gap: 10px;
+      border: 1px solid; max-width: 380px;
+    }
+    .toast-success { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .toast-error { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+
+    .bank-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .price-card { border: 2px solid #e2e8f0; border-radius: 12px; padding: 18px; text-align: center; background: #fff; }
+    .price-card.highlight { border-color: var(--primary); background: #fffbeb; }
+
+    .floating-actions {
+      position: fixed; bottom: 22px; right: 22px; z-index: 950;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    }
+    .wa-float-btn {
+      width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff;
+      display: flex; align-items: center; justify-content: center; text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28); transition: transform 0.2s;
+    }
+    .wa-float-btn:hover { transform: scale(1.06); }
+    .chat-toggle-btn {
+      background: #0f172a; color: #fcd34d;
+      border: 2px solid var(--primary); border-radius: 99px; padding: 10px 16px;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .chatbot-window {
+      position: fixed; bottom: 160px; right: 22px; width: 340px; max-width: calc(100vw - 32px);
+      background: #fff; border-radius: 16px; box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+      border: 1px solid #cbd5e1; z-index: 960; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .chat-header {
+      background: #0f172a; color: #fff;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .chat-messages {
+      height: 260px; overflow-y: auto; padding: 14px; background: #f8fafc;
+      display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem;
+    }
+    .chat-msg { max-width: 85%; padding: 10px 13px; border-radius: 12px; line-height: 1.45; }
+    .chat-bot { background: #fff; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 2px; }
+    .chat-user { background: var(--primary); color: #111; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; background: #fff; border-top: 1px solid #e2e8f0; }
+    .chat-chip {
+      background: #fef3c7; color: #92400e; border: 1px solid #fde68a; border-radius: 99px;
+      padding: 4px 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .chat-input-row { display: flex; border-top: 1px solid #e2e8f0; padding: 8px; background: #fff; gap: 6px; }
+    .chat-input-row input { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.86rem; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div id="toast-banner" class="toast-banner hidden" role="status"></div>
+
+<div id="public-shell">
+  <header class="public-header">
+    <div class="brand" onclick="showPublicPage('landing')">
+      <div class="n-logo-box" data-n-logo></div>
+      <h1>NAVITHYA NANASALA · නවිත්‍යා නැනසල</h1>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3);" onclick="showPublicPage('login')">Login</button>
+      <button class="btn btn-primary" onclick="showPublicPage('register')">Register</button>
+    </div>
+  </header>
+
+  <section id="pub-landing" class="hero-landing">
+    <div class="hero-content">
+      <div class="hero-kicker">NAVITHYA NANASALA · Galle rd, Galle · 1 - 11 ශ්‍රේණි Smart MCQ පන්ති කාමරය (EduPub විෂය නිර්දේශය)</div>
+      <h2>ඔබේ දැනුම මැන බලා <span>ජයග්‍රාහී Rank එකට</span> පිවිසෙන්න!</h2>
+      <p>
+        ලියාපදිංචි වූ සැණින් ඔබේ ශ්‍රේණියට අදාළ පාසල් පෙළපොත් (edupub.gov.lk) විෂය නිර්දේශයෙන් පමණක් නොමිලේ ප්‍රශ්න 10ක් ලබාගන්න.
+        සෑම විෂයකම අලුත් ප්‍රශ්න සම්පූර්ණ කර 95% දක්ෂතාවයෙන් ඊළඟ ශ්‍රේණිය විවෘත කරගන්න!
+      </p>
+      <div class="hero-cta">
+        <button class="btn-glow" onclick="showPublicPage('register')">දැන්ම ලියාපදිංචි වන්න (Register)</button>
+        <button class="btn-glass" onclick="showPublicPage('login')">පද්ධතියට පිවිසෙන්න (Login)</button>
+      </div>
+    </div>
+
+    <div class="video-section">
+      <div class="video-title-bar">
+        <span>වෙබ් අඩවිය ක්‍රියා කරන ආකාරය (How It Works Video)</span>
+        <span class="tabular-nums" id="vid-scene-badge" style="font-size:0.8rem; color:#fde68a;">Step 1 / 5</span>
+      </div>
+      <div class="video-screen-wrap">
+        <canvas id="explainer-canvas" width="800" height="390" onclick="toggleExplainerVideo()"></canvas>
+      </div>
+      <div class="video-controls">
+        <button class="v-btn" id="vid-play-btn" onclick="toggleExplainerVideo()">Pause</button>
+        <button class="v-btn" style="background:#334155; color:#fff;" onclick="restartExplainerVideo()">Replay</button>
+        <input type="range" class="v-progress" id="vid-seek" min="0" max="100" value="0" oninput="seekExplainerVideo(this.value)" />
+        <span class="v-time tabular-nums" id="vid-time-lbl">00:00 / 00:30</span>
+      </div>
+    </div>
+
+    <div class="feature-cards">
+      <div class="f-card">
+        <h4>1–11 EduPub පාඩම් හා ක්ෂණික MCQ</h4>
+        <p>සෑම ශ්‍රේණියකටම අදාළ අධ්‍යාපන ප්‍රකාශන දෙපාර්තමේන්තු පෙළපොත් අනුව විනාඩි 10 කියවීම හා එවෙලේම නිවැරදි බව පෙන්වන MCQ පරීක්ෂණ.</p>
+      </div>
+      <div class="f-card">
+        <h4>පාසල් සිසුන්ගේ ප්‍රශ්න පත්‍රය</h4>
+        <p>විෂය MCQ අවසන් කළ පසු I කොටස ව්‍යුහගත ප්‍රශ්න හා II කොටස රචනා ප්‍රශ්න සහිත පාසල් ප්‍රශ්න පත්‍රය ආදර්ශ පිළිතුරු සමඟ.</p>
+      </div>
+      <div class="f-card">
+        <h4>ලංකාවේ හොඳම ගුරුවරු & Ranks</h4>
+        <p>දුර්වල විෂයන් හඳුනාගෙන දිවයිනේ හොඳම ගුරුවරුන් යෝජනා කිරීම සහ Free, Subject, Syllabus Ranks.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="public-footer">
+    <strong>NAVITHYA NANASALA | නවිත්‍යා නැනසල</strong><br>
+    Galle rd, Galle (ගාළු පාර, ගාල්ල) · Tel / WhatsApp: <strong>0719929453</strong>
+  </footer>
+
+  <section id="pub-register" class="hidden" style="padding:90px 16px 40px;">
+    <div style="max-width:850px; margin:0 auto 12px;">
+      <button class="btn btn-outline" onclick="showPublicPage('landing')">⬅ මුල් පිටුවට</button>
+    </div>
+    <div class="reg-paper">
+      <div class="reg-ref tabular-nums">Ref No: <span id="reg-ref-display">11573</span></div>
+      <div class="reg-top">
+        <div class="reg-institute">
+          <div class="n-logo-box" style="width:68px; height:68px;" data-n-logo></div>
+          <div style="font-size:0.88rem; line-height:1.6;">
+            <strong>NAVITHYA NANASALA | නවිත්‍යා නැනසල</strong><br>
+            Galle rd, Galle.<br>
+            ගාළු පාර, ගාල්ල.<br>
+            <strong>Tel / WhatsApp:</strong> 0719929453
+          </div>
+        </div>
+        <label class="reg-photo-box" title="Upload Student Photo">
+          <input type="file" id="reg-photo-input" accept="image/*" style="display:none;" onchange="previewRegPhoto(this)" />
+          <div id="reg-photo-preview-wrap" style="text-align:center; font-size:0.78rem; font-weight:700;">
+            <div>Upload Photo</div>
+          </div>
+        </label>
+      </div>
+
+      <h2 class="reg-title">Student Registration Form</h2>
+      <form id="student-reg-form" onsubmit="submitRegistration(event)">
+        <div class="reg-section-bar">• Student Information</div>
+        <div class="reg-row"><label>Full Name:</label><input type="text" id="reg-fullname" class="reg-input" required /></div>
+        <div class="reg-row"><label>Date of Birth:</label><input type="date" id="reg-dob" class="reg-input" required /></div>
+        <div class="reg-row">
+          <label>Gender:</label>
+          <div style="display:flex; gap:20px;">
+            <label><input type="radio" name="reg-gender" value="Male" required /> Male</label>
+            <label><input type="radio" name="reg-gender" value="Female" /> Female</label>
+          </div>
+        </div>
+        <div class="reg-row"><label>Nationality:</label><input type="text" id="reg-nationality" class="reg-input" value="Sri Lankan" required /></div>
+        <div class="reg-row"><label>Contact Information (Phone/Email):</label><input type="text" id="reg-contact" class="reg-input" required placeholder="Login සඳහා භාවිතා වේ" /></div>
+        <div class="reg-row"><label>Password (Login මුරපදය):</label><input type="password" id="reg-password" class="reg-input" required /></div>
+
+        <div class="reg-section-bar">• Parent/Guardian Information</div>
+        <div class="reg-row"><label>Parent/Guardian Name(s):</label><input type="text" id="reg-parent-name" class="reg-input" required /></div>
+        <div class="reg-row"><label>Relationship to Student:</label><input type="text" id="reg-relationship" class="reg-input" required /></div>
+        <div class="reg-row"><label>Contact Information (Phone, Email):</label><input type="text" id="reg-parent-contact" class="reg-input" required /></div>
+        <div class="reg-row"><label>Emergency Contact Information:</label><input type="text" id="reg-emergency" class="reg-input" required /></div>
+
+        <div class="reg-section-bar">• Education Information</div>
+        <div class="reg-row"><label>School/Institution Name:</label><input type="text" id="reg-school" class="reg-input" required /></div>
+        <div class="reg-row">
+          <label>Grade (පාසල් ශ්‍රේණිය 1–11):</label>
+          <select id="reg-grade" class="reg-input" required>
+            <optgroup label="ප්‍රාථමික අංශය (1 - 5 ශ්‍රේණි · රු. 1,000 / මාසිකව)">
+              <option value="1">1 ශ්‍රේණිය (Grade 1)</option>
+              <option value="2">2 ශ්‍රේණිය (Grade 2)</option>
+              <option value="3">3 ශ්‍රේණිය (Grade 3)</option>
+              <option value="4">4 ශ්‍රේණිය (Grade 4)</option>
+              <option value="5">5 ශ්‍රේණිය (Grade 5)</option>
+            </optgroup>
+            <optgroup label="කනිෂ්ඨ ද්විතීයික (6 - 9 ශ්‍රේණි · රු. 1,500 / මාසිකව)">
+              <option value="6" selected>6 ශ්‍රේණිය (Grade 6)</option>
+              <option value="7">7 ශ්‍රේණිය (Grade 7)</option>
+              <option value="8">8 ශ්‍රේණිය (Grade 8)</option>
+              <option value="9">9 ශ්‍රේණිය (Grade 9)</option>
+            </optgroup>
+            <optgroup label="සාමාන්‍ය පෙළ (10 - 11 ශ්‍රේණි · රු. 2,000 / මාසිකව)">
+              <option value="10">10 ශ්‍රේණිය (Grade 10 O/L)</option>
+              <option value="11">11 ශ්‍රේණිය (Grade 11 O/L)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="reg-row"><label>Graduation Date (if applicable):</label><input type="text" id="reg-grad-date" class="reg-input" /></div>
+        <div class="reg-row"><label>How did you hear about us?</label><input type="text" id="reg-hear" class="reg-input" /></div>
+        <div class="reg-row"><label>Why are you interested in our program?</label><input type="text" id="reg-interest" class="reg-input" /></div>
+
+        <div style="display:flex; align-items:center; gap:14px; margin:18px 0; flex-wrap:wrap;">
+          <span>Are you Agree to the terms and conditions of enrollment ?</span>
+          <button type="button" class="thumb-btn" id="thumb-up" onclick="setTerms(true)">👍 Agree</button>
+          <button type="button" class="thumb-btn" id="thumb-down" onclick="setTerms(false)">👎 Disagree</button>
+        </div>
+
+        <div>
+          <label style="font-size:0.88rem;">Signature of the student and, if the student is a minor, a parent or guardian:</label>
+          <canvas id="signature-pad" class="signature-box" width="280" height="85"></canvas>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.78rem; margin-top:6px;" onclick="clearSignature()">Clear Signature</button>
+        </div>
+
+        <div style="margin-top:22px; text-align:right;">
+          <button type="submit" class="btn btn-primary" style="padding:12px 26px;">Register & Continue</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="pub-login" class="hidden" style="padding:110px 16px 40px;">
+    <div class="card" style="max-width:440px; margin:0 auto;">
+      <button class="btn btn-outline" style="padding:5px 12px; font-size:0.82rem; margin-bottom:14px;" onclick="showPublicPage('landing')">⬅ මුල් පිටුවට</button>
+      <h2 style="margin-bottom:16px;">පද්ධතියට පිවිසෙන්න (Login)</h2>
+      <form onsubmit="handleUnifiedLogin(event)">
+        <div class="form-group">
+          <label>Contact / Email / Ref No</label>
+          <input type="text" id="login-username" class="form-control" placeholder="Phone, Email or Ref No" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+      </form>
+      <p style="margin-top:14px; font-size:0.88rem; text-align:center;">
+        ගිණුමක් නැද්ද? <a href="#" onclick="showPublicPage('register')" style="color:var(--primary-dark); font-weight:700;">ලියාපදිංචි වන්න</a>
+      </p>
+    </div>
+  </section>
+</div>
+
+<div id="student-shell" class="hidden">
+  <nav class="workspace-nav">
+    <div class="brand" onclick="switchStuTab('home')">
+      <div class="n-logo-box" data-n-logo></div>
+      <div>
+        <h1>NAVITHYA NANASALA</h1>
+        <small>නවිත්‍යා නැනසල · Galle rd, Galle</small>
+      </div>
+    </div>
+    <div class="ws-tabs">
+      <button onclick="switchStuTab('home')" id="stab-home" class="active">Home</button>
+      <button onclick="switchStuTab('learn')" id="stab-learn">පාඩම් & MCQ</button>
+      <button onclick="switchStuTab('school_paper')" id="stab-school_paper">පාසල් ප්‍රශ්න පත්‍රය</button>
+      <button onclick="switchStuTab('final')" id="stab-final">Syllabus MCQ Paper</button>
+      <button onclick="switchStuTab('teachers')" id="stab-teachers">ගුරුවරුන්</button>
+      <button onclick="switchStuTab('ranks')" id="stab-ranks">Ranks</button>
+      <button onclick="switchStuTab('payment')" id="stab-payment">ගෙවීම්</button>
+      <button onclick="logoutAll()" style="background:#dc2626; color:#fff;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="stu-home" class="stu-tab">
+      <div class="card" style="background:linear-gradient(135deg, #0f172a, #1e293b); color:#fff; border:none;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center;">
+          <div>
+            <h2 id="home-stu-name">ආයුබෝවන්!</h2>
+            <p style="color:#cbd5e1; margin-top:4px;">ඔබේ ශ්‍රේණිය: <strong id="home-stu-grade">-</strong> · <span id="home-sub-status"></span></p>
+          </div>
+          <div style="background:rgba(249,160,38,0.18); border:1px solid #f9a026; padding:14px 22px; border-radius:12px; text-align:center;">
+            <small style="color:#fcd34d;">මුළු MCQ ලකුණු (Total Score)</small>
+            <div id="home-total-score" class="tabular-nums" style="font-size:2rem; font-weight:800; color:#fff;">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <small id="home-free-label" style="color:var(--muted);">ශ්‍රේණිය නොමිලේ සිලබස් MCQ (Free 10)</small>
+          <div id="home-free-score" class="tabular-nums" style="font-size:1.8rem; font-weight:800; color:#d97706; margin:6px 0;">0 / 100</div>
+          <small id="home-gk-progress">0 / 10 MCQ අවසන්</small>
+        </div>
+        <div class="card">
+          <small id="home-mastery-label" style="color:var(--muted);">ශ්‍රේණිය දක්ෂතාව (95% ඊළඟ වසර විවෘත කිරීම)</small>
+          <div id="home-mastery-pct" class="tabular-nums" style="font-size:1.8rem; font-weight:800; color:#0f172a; margin:6px 0;">0% <span style="font-size:0.9rem; font-weight:600; color:#64748b;">/ 95%</span></div>
+          <small id="home-next-grade-lock" style="color:#92400e; font-weight:600;">ඊළඟ ශ්‍රේණිය අගුළු දමා ඇත (95% අවශ්‍යයි)</small>
+        </div>
+        <div class="card" style="border:2px solid var(--primary); background:#fffbeb;">
+          <small style="color:#92400e; font-weight:700;">අවසාන කළ කටයුත්ත (Current Status)</small>
+          <div id="home-last-subject" style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:8px 0;">තවම ආරම්භ කර නැත</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;" onclick="switchStuTab('learn')">පාඩම් & MCQ වෙත</button>
+            <button id="home-school-btn" class="btn btn-dark hidden" style="padding:7px 14px; font-size:0.82rem;" onclick="switchStuTab('school_paper')">පාසල් ප්‍රශ්න පත්‍රය</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="home-weak-teacher-wrap" class="hidden"></div>
+
+      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <h3 id="home-edupub-title" style="font-size:1rem;">අධ්‍යාපන ප්‍රකාශන දෙපාර්තමේන්තු විෂය නිර්දේශය</h3>
+          <p style="font-size:0.85rem; color:#475569; margin-top:4px;">ඔබේ ශ්‍රේණියේ පාසල් පෙළපොත් (edupub.gov.lk) විෂය නිර්දේශයෙන් පමණක් ප්‍රශ්න අසනු ලබන අතර 95% සම්පූර්ණ වූ පසු ඊළඟ ශ්‍රේණිය විවෘත වේ.</p>
+        </div>
+        <a id="home-edupub-link" href="https://www.edupub.gov.lk/BooksDownload.php" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.84rem; text-decoration:none;">EduPub පෙළපොත් පිටුව ↗</a>
+      </div>
+    </div>
+
+    <div id="stu-learn" class="stu-tab hidden">
+      <div class="card hidden" id="gk-intro-box" style="border:2px solid var(--primary);">
+        <span id="gk-intro-kicker" class="status-text status-orange">පළමු පියවර · නොමිලේ (සිලබස් පමණි)</span>
+        <h2 id="gk-intro-title" style="margin:8px 0 10px;">නොමිලේ සිලබස් MCQ ප්‍රශ්න 10</h2>
+        <p id="gk-intro-desc" style="color:#475569; margin-bottom:16px;">
+          ඔබ ලියාපදිංචි වූ ශ්‍රේණියේ විෂය නිර්දේශයට අදාළ ප්‍රශ්න 10ක් පමණක් මෙහිදී ලැබේ (පිටස්තර ප්‍රශ්න නොමැත).
+          පිළිතුර තේරූ සැනින් නිවැරදි හෝ වැරදි බව එවෙලේම තිරයේ පෙන්වනු ලැබේ!
+        </p>
+        <p style="margin-bottom:16px;">දැනට පිළිතුරු දුන් ප්‍රශ්න: <strong id="gk-used-lbl" class="tabular-nums">0 / 10</strong></p>
+        <button id="gk-intro-btn" class="btn btn-primary" onclick="startFree10GK()">නොමිලේ ප්‍රශ්න 10 අරඹන්න</button>
+      </div>
+
+      <div class="card hidden" id="subject-picker-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+          <div>
+            <h3><span id="picker-grade-badge"></span> — විෂය තෝරාගැනීම (EduPub විෂය නිර්දේශය)</h3>
+            <p style="font-size:0.86rem; color:#475569; margin-top:4px;">මෙම චක්‍රයේ අවසන් කළ විෂයන්: <strong id="picker-cycle-prog" class="tabular-nums">0 / 0</strong></p>
+          </div>
+          <a id="picker-edupub-link" href="https://www.edupub.gov.lk/BooksDownload.php" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:600; color:#1d4ed8; text-decoration:none;">EduPub පෙළපොත් බලන්න ↗</a>
+        </div>
+
+        <div id="picker-mastery-banner" style="background:#0f172a; color:#fff; padding:14px 16px; border-radius:10px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div id="picker-mastery-title" style="font-size:0.8rem; font-weight:700; color:#fcd34d;">95% ඊළඟ ශ්‍රේණිය විවෘත කිරීමේ නීතිය</div>
+            <p id="picker-mastery-desc" style="font-size:0.84rem; color:#e2e8f0; margin-top:4px;">මෙම වසරේ සියලු විෂයන් අවසන් කර 95% ක් ලබා ගන්නා තුරු ඊළඟ ශ්‍රේණිය අගුළු දමා ඇත.</p>
+          </div>
+          <div style="text-align:right;" class="tabular-nums">
+            <div id="picker-mastery-pct" style="font-size:1.25rem; font-weight:800; color:#fcd34d;">0% <span style="font-size:0.8rem; color:#94a3b8;">/ 95%</span></div>
+            <div id="picker-next-lock-lbl" style="font-size:0.75rem; color:#cbd5e1;">Locked</div>
+          </div>
+        </div>
+
+        <div id="picker-gate-blocked-alert" class="hidden" style="background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; padding:14px; border-radius:10px; margin-bottom:14px; font-size:0.86rem; line-height:1.6;"></div>
+
+        <div style="background:#fffbeb; border:1px solid #fcd34d; color:#78350f; padding:14px; border-radius:10px; margin-bottom:14px; font-size:0.88rem; line-height:1.6;">
+          <strong>වැදගත් නීතිය (Subject Completion Rule):</strong> එක් විෂයයක MCQ ප්‍රශ්න 40 අවසන් කළ පසු, ඔබේ ශ්‍රේණියේ <strong>අනෙකුත් සියලුම විෂයන් අවසන් කරන තුරු</strong> එම විෂය නැවත ලබා ගත නොහැක. කිසිදු ප්‍රශ්නයක් නැවත නොඅසනු ලැබේ.
+        </div>
+
+        <div id="picker-break-banner" class="hidden" style="background:#eef2ff; border:1.5px solid #a5b4fc; color:#1e1b4b; padding:16px; border-radius:10px; margin-bottom:16px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <div style="font-weight:800; font-size:0.98rem; color:#312e81;">ඔබ සාර්ථකව මෙම විශය අවසන් කර ඇත. ඊළඟ විෂයට යෑමට සූදානම් වන්න!</div>
+              <p style="font-size:0.84rem; color:#3730a3; margin-top:4px; line-height:1.5;">විනාඩි 30 ක සූදානම් වීමේ කාලයෙන් පසු ඊළඟ විෂය ස්වයංක්‍රීයව ආරම්භ වේ. එතෙක් ඔබ අවසන් කළ විෂයයේ පාසල් ප්‍රශ්න පත්‍රය සම්පූර්ණ කරන්න.</p>
+            </div>
+            <div style="text-align:right; background:#312e81; color:#fff; padding:8px 14px; border-radius:8px;" class="tabular-nums">
+              <div style="font-size:0.7rem; color:#c7d2fe;">ඊළඟ විෂය ආරම්භ වීමට</div>
+              <div id="picker-break-clock" style="font-size:1.25rem; font-weight:800; color:#fcd34d;">30:00</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-dark" style="font-size:0.82rem; padding:7px 14px;" onclick="switchStuTab('school_paper')">දැන් පාසල් ප්‍රශ්න පත්‍රය ලියන්න →</button>
+          </div>
+        </div>
+
+        <div id="locked-subject-alert" class="hidden" style="background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; padding:14px; border-radius:10px; margin-bottom:16px; font-size:0.88rem;">
+          <strong>විෂය අගුළු දමා ඇත:</strong> ඔබ දැනට <strong id="locked-subj-name"></strong> විෂය ආරම්භ කර ඇත (<span id="locked-subj-prog" class="tabular-nums">0/40</span>).
+          එම විෂය සම්පූර්ණයෙන් අවසන් කරන තුරු වෙනත් විෂයයක් ආරම්භ කළ නොහැක.
+        </div>
+
+        <div id="stu-subject-grid" class="grid-3" style="margin-bottom:16px;"></div>
+
+        <button class="btn btn-primary" onclick="beginStudyNotice()" id="btn-start-study">පාඩම තිරයේ පෙන්වන්න (10 Min Reading)</button>
+      </div>
+
+      <div class="card hidden" id="study-notice-box">
+        <div class="timer-banner">
+          <div>
+            <h3 id="notice-title">විෂය පාඩම තිරයෙන් කියවන්න</h3>
+            <p style="font-size:0.85rem; color:#cbd5e1;">EduPub විෂය නිර්දේශ පාඩම තිරයේ කියවා MCQ ප්‍රශ්න 40ට සූදානම් වන්න (විනාඩි 10).</p>
+          </div>
+          <div class="countdown-clock" id="reading-countdown">10:00</div>
+        </div>
+
+        <div class="lesson-book-page" id="lesson-full-content"></div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn btn-success" onclick="startQuizSession()">පාඩම කියවා අවසන් — MCQ ප්‍රශ්න අරඹන්න</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="quiz-active-box">
+        <div class="timer-banner">
+          <div>
+            <span id="quiz-mode-tag" style="color:#fcd34d; font-size:0.84rem; font-weight:700;">Subject</span>
+            <span style="margin-left:10px; font-weight:700;" class="tabular-nums">MCQ ප්‍රශ්නය <span id="q-cur-idx">1</span> / <span id="q-cur-total">40</span></span>
+            <div style="font-size:0.82rem; color:#cbd5e1; margin-top:4px;">Session ලකුණු: <strong id="q-sess-score" class="tabular-nums">0</strong> · පිළිතුර තේරූ සැනින් නිවැරදි බව පෙන්වයි</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="q-voice-toggle-btn" class="btn btn-outline" style="background:#1e293b; color:#f8fafc; border-color:#475569; font-size:0.78rem; padding:6px 10px;" onclick="toggleVoiceMute()">🔊 හඬ සක්‍රීයයි</button>
+            <div class="countdown-clock" id="quiz-countdown">30:00</div>
+          </div>
+        </div>
+
+        <h3 id="q-text-display" style="margin-bottom:14px; line-height:1.5;"></h3>
+        <div class="options-grid" id="q-options-wrap"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:10px 0;">
+          <div id="q-feedback-msg" style="font-weight:700;"></div>
+          <div id="q-autonext-badge" class="hidden tabular-nums" style="background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:700;">0.5s කින් ඊළඟ ප්‍රශ්නයට යයි...</div>
+        </div>
+        <button class="btn btn-dark hidden" id="q-next-btn" onclick="nextQuestion()">ඊළඟ ප්‍රශ්නය →</button>
+      </div>
+
+      <div id="quiz-weak-alert" class="hidden"></div>
+
+      <div class="card hidden" id="quiz-review-box">
+        <div id="quiz-review-body"></div>
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid #e2e8f0; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="renderLearnEntry()">වෙනත් විෂයයක් තෝරන්න</button>
+          <button class="btn btn-dark" onclick="switchStuTab('school_paper')">පාසල් සිසුන්ගේ ප්‍රශ්න පත්‍රයට යන්න →</button>
+          <button class="btn btn-success" onclick="switchStuTab('final')">Syllabus MCQ Paper →</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="free-limit-box" style="border:2px solid var(--primary); text-align:center;">
+        <h2 id="free-limit-title" style="color:#b45309; margin-bottom:10px;">ඔබේ නොමිලේ සිලබස් MCQ ප්‍රශ්න 10 සම්පූර්ණයි!</h2>
+        <p style="margin-bottom:10px;">ලබා ගත් ලකුණු: <strong id="free-limit-score" class="tabular-nums" style="color:#b45309;">0 / 100</strong> · ඔබේ <strong>Free 10 Rank</strong> එක සකස් කර ඇත.</p>
+        <p id="free-limit-desc" style="margin-bottom:18px; color:#475569;">ඔබේ ශ්‍රේණියේ සියලු විෂයන්, පාසල් සිසුන්ගේ ප්‍රශ්න පත්‍රය සහ Syllabus MCQ Paper විවෘත කරගැනීමට මාසික ගාස්තුව ගෙවා Slip එක Upload කරන්න.</p>
+        <button class="btn btn-primary" onclick="switchStuTab('payment')">ගාස්තු ගෙවීම් & Slip Upload</button>
+        <button class="btn btn-outline" onclick="switchStuTab('ranks')" style="margin-left:8px;">Free 10 Rank බලන්න</button>
+      </div>
+    </div>
+
+    <div id="stu-school_paper" class="stu-tab hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid #f1f5f9; padding-bottom:14px; margin-bottom:16px;">
+          <div>
+            <h2 id="sp-title">පාසල් සිසුන්ගේ ප්‍රශ්න පත්‍රය</h2>
+            <p id="sp-subtitle" style="color:var(--muted); margin-top:4px; font-size:0.88rem;"></p>
+          </div>
+          <button id="sp-retake-btn" class="btn btn-outline hidden" style="font-size:0.82rem;" onclick="retakeSchoolPaper()">නැවත පිළිතුරු ලියන්න</button>
+        </div>
+
+        <div id="sp-subject-selector" style="margin-bottom:16px;"></div>
+
+        <div id="sp-locked-msg" class="lesson-book-page hidden">
+          <strong>තවම විවෘත වී නැත:</strong> මෙම පාසල් ප්‍රශ්න පත්‍රය විවෘත වීමට මාසික ගෙවීම් සක්‍රීය කර අවම වශයෙන් එක් විෂයයක MCQ ප්‍රශ්න 40ම සම්පූර්ණ කර තිබිය යුතුය.
+          <div style="margin-top:8px;">දැනට අවසන් කළ විෂය MCQ: <strong id="sp-progress-count" class="tabular-nums">0 / 40</strong></div>
+        </div>
+
+        <form id="sp-form" class="hidden" onsubmit="submitSchoolPaper(event)">
+          <div id="sp-questions-container"></div>
+          <button type="submit" class="btn btn-success" style="margin-top:16px;">පාසල් ප්‍රශ්න පත්‍රය Submit කරන්න & ආදර්ශ පිළිතුරු බලන්න</button>
+        </form>
+
+        <div id="sp-result-box" class="hidden"></div>
+      </div>
+    </div>
+
+    <div id="stu-teachers" class="stu-tab hidden">
+      <div id="teachers-weak-banner"></div>
+
+      <div class="card">
+        <h2 style="margin-bottom:8px;">ශ්‍රී ලංකාවේ ගුරුවරුන්ගේ නාමාවලිය (All Sri Lanka Teachers)</h2>
+        <p style="color:var(--muted); margin-bottom:16px;">දිවයින පුරා සිටින දක්ෂතම ගුරුවරුන් විෂය සහ දිස්ත්‍රික්කය අනුව සොයා ගන්න.</p>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="form-group">
+            <label>විෂය අනුව පෙරන්න (Filter by Subject)</label>
+            <select id="t-filter-subj" class="form-control" onchange="renderTeachersDir()">
+              <option value="all">සියලුම විෂයන් (All Subjects)</option>
+              <option value="Buddhism">බුද්ධ ධර්මය (Buddhism)</option>
+              <option value="Sinhala">සිංහල (Sinhala)</option>
+              <option value="Mathematics">ගණිතය (Mathematics)</option>
+              <option value="Environment">පරිසරය (Environment)</option>
+              <option value="Science">විද්‍යාව (Science)</option>
+              <option value="English">ඉංග්‍රීසි (English)</option>
+              <option value="History">ඉතිහාසය (History)</option>
+              <option value="Geography">භූගෝල විද්‍යාව (Geography)</option>
+              <option value="Civics">පුරවැසි අධ්‍යාපනය (Civics)</option>
+              <option value="ICT">ICT</option>
+              <option value="Health">සෞඛ්‍යය (Health)</option>
+              <option value="Commerce">වාණිජ (Commerce)</option>
+              <option value="General">සාමාන්‍ය දැනීම (General)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>දිස්ත්‍රික්කය / පළාත (District)</label>
+            <select id="t-filter-dist" class="form-control" onchange="renderTeachersDir()">
+              <option value="all">සියලුම දිස්ත්‍රික්ක (All Sri Lanka)</option>
+              <option value="Colombo">Colombo</option><option value="Gampaha">Gampaha</option>
+              <option value="Kandy">Kandy</option><option value="Galle">Galle</option>
+              <option value="Matara">Matara</option><option value="Kurunegala">Kurunegala</option>
+              <option value="Kalutara">Kalutara</option><option value="Ratnapura">Ratnapura</option>
+              <option value="Anuradhapura">Anuradhapura</option><option value="Jaffna">Jaffna</option>
+              <option value="Badulla">Badulla</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3" id="teachers-grid"></div>
+      </div>
+    </div>
+
+    <div id="stu-final" class="stu-tab hidden">
+      <div class="card">
+        <h2 id="final-paper-title">Syllabus MCQ Paper</h2>
+        <p style="color:var(--muted); margin:8px 0 18px;">
+          ඔබේ ශ්‍රේණියේ මුළු EduPub විෂය නිර්දේශයෙන්ම සැකසූ MCQ ප්‍රශ්න 10ට පිළිතුරු සපයා <strong>Final Syllabus Rank</strong> ලබාගන්න. Submit කළ පසු වැරදි ප්‍රශ්න හා නිවැරදි පිළිතුරු මෙහිදී පමණක් පරීක්ෂා කළ හැක.
+        </p>
+
+        <div id="final-locked-msg" class="lesson-book-page hidden">
+          <strong>තවම විවෘත වී නැත:</strong> මෙම MCQ ප්‍රශ්න පත්‍රය විවෘත වීමට ගෙවීම් සක්‍රීය කර අවම වශයෙන් එක් විෂයයක MCQ ප්‍රශ්න 40ම සම්පූර්ණ කර තිබිය යුතුය.
+          <div style="margin-top:8px;">දැනට අවසන් කළ විෂය MCQ: <strong id="final-progress-count" class="tabular-nums">0 / 40</strong></div>
+        </div>
+
+        <form id="final-paper-form" class="hidden" onsubmit="submitFinalPaper(event)">
+          <div id="final-paper-header" style="background:#eff6ff; border:1px solid #bfdbfe; padding:14px; border-radius:10px; margin-bottom:20px; font-weight:700;"></div>
+          <div id="final-mcq-container"></div>
+          <button type="submit" class="btn btn-success" style="margin-top:16px;">Submit Syllabus MCQ Paper</button>
+        </form>
+
+        <div id="final-result-box" class="hidden" style="background:#ecfdf5; border:2px solid var(--success); padding:20px; border-radius:12px;">
+          <h3 style="color:#166534;">ඔබේ Syllabus MCQ Paper ප්‍රතිඵල!</h3>
+          <p style="margin-top:8px; font-size:1.15rem;">මුළු MCQ ලකුණු: <strong id="res-total" class="tabular-nums">0</strong> / 100</p>
+          <div id="final-wrong-review" style="margin-top:18px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stu-ranks" class="stu-tab hidden">
+      <div class="grid-3">
+        <div class="card"><h3 style="color:#d97706; margin-bottom:10px;">1. Free 10 GK Rank</h3><div class="table-wrap"><table id="rank-table-free"></table></div></div>
+        <div class="card"><h3 style="color:#16a34a; margin-bottom:10px;">2. Paid Subject MCQ Rank</h3><div class="table-wrap"><table id="rank-table-paid"></table></div></div>
+        <div class="card"><h3 style="color:#4f46e5; margin-bottom:10px;">3. Full Syllabus MCQ Rank</h3><div class="table-wrap"><table id="rank-table-final"></table></div></div>
+      </div>
+    </div>
+
+    <div id="stu-payment" class="stu-tab hidden">
+      <div class="card">
+        <h2 style="margin-bottom:14px;">මාසික ගාස්තු පැකේජ සහ ගෙවීම්</h2>
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="price-card"><h4>1 - 5 ශ්‍රේණි</h4><div class="tabular-nums" style="font-size:1.5rem; font-weight:800; color:var(--primary-dark);">රු. 1,000 / මාසය</div></div>
+          <div class="price-card highlight"><h4>6 - 9 ශ්‍රේණි</h4><div class="tabular-nums" style="font-size:1.5rem; font-weight:800; color:var(--primary-dark);">රු. 1,500 / මාසය</div></div>
+          <div class="price-card"><h4>10 - 11 ශ්‍රේණි</h4><div class="tabular-nums" style="font-size:1.5rem; font-weight:800; color:var(--primary-dark);">රු. 2,000 / මාසය</div></div>
+        </div>
+
+        <div class="bank-box">
+          <h4 style="margin-bottom:10px;">NAVITHYA NANASALA - බැංකු ගිණුම් විස්තර</h4>
+          <div class="grid-3">
+            <div><small style="color:#64748b;">Account Number</small><br><strong class="tabular-nums">169-2-001-5-0082693</strong></div>
+            <div><small style="color:#64748b;">Account Branch</small><br><strong>Galle Main Street (169)</strong></div>
+            <div><small style="color:#64748b;">Account Status</small><br><strong style="color:var(--success);">Active</strong></div>
+          </div>
+        </div>
+
+        <form onsubmit="submitPaymentSlip(event)">
+          <h4 style="margin-bottom:10px;">Payment Slip Upload කරන්න (Submit කළ පසු 0719929453 WhatsApp වෙත යොමු කෙරේ)</h4>
+          <div class="grid-3">
+            <div class="form-group">
+              <label>පැකේජය</label>
+              <select id="pay-package" class="form-control" required>
+                <option value="0 - 5 වසර (Rs. 1,000)">1 - 5 ශ්‍රේණි (රු. 1,000)</option>
+                <option value="6 - 9 වසර (Rs. 1,500)">6 - 9 ශ්‍රේණි (රු. 1,500)</option>
+                <option value="10 - 11 වසර (Rs. 2,000)">10 - 11 ශ්‍රේණි (රු. 2,000)</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Reference / Note</label><input type="text" id="pay-note" class="form-control" placeholder="Bank / Online Ref" required /></div>
+            <div class="form-group"><label>Slip Image</label><input type="file" id="pay-slip-file" class="form-control" accept="image/*" required /></div>
+          </div>
+          <button type="submit" class="btn btn-success">Submit Payment & Send WhatsApp (0719929453)</button>
+        </form>
+
+        <div class="table-wrap" style="margin-top:20px;">
+          <table>
+            <thead><tr><th>දිනය</th><th>පැකේජය</th><th>Reference</th><th>Slip</th><th>Status</th></tr></thead>
+            <tbody id="stu-payments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="admin-shell" class="hidden">
+  <nav class="workspace-nav">
+    <div class="brand">
+      <div class="n-logo-box" data-n-logo></div>
+      <div><h1>NAVITHYA NANASALA - Admin</h1><small id="fb-status-pill">Firebase Sync Ready</small></div>
+    </div>
+    <button class="btn btn-danger" onclick="logoutAll()">Logout</button>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Payment Slips Approval</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ref No</th><th>Student</th><th>Parent</th><th>Package</th><th>Note</th><th>Slip</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="adm-payments-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Add Teacher to Sri Lanka Directory</h3>
+      <form onsubmit="addTeacherAdmin(event)">
+        <div class="grid-3">
+          <div class="form-group"><label>Teacher Name</label><input type="text" id="nt-name" class="form-control" required /></div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="nt-subj" class="form-control">
+              <option value="Buddhism">බුද්ධ ධර්මය (Buddhism)</option>
+              <option value="Sinhala">සිංහල (Sinhala)</option>
+              <option value="Mathematics">ගණිතය (Mathematics)</option>
+              <option value="Environment">පරිසරය (Environment)</option>
+              <option value="Science">විද්‍යාව (Science)</option>
+              <option value="English">ඉංග්‍රීසි (English)</option>
+              <option value="History">ඉතිහාසය (History)</option>
+              <option value="Geography">භූගෝල විද්‍යාව (Geography)</option>
+              <option value="Civics">පුරවැසි අධ්‍යාපනය (Civics)</option>
+              <option value="ICT">ICT</option>
+              <option value="Health">සෞඛ්‍යය (Health)</option>
+              <option value="Commerce">වාණිජ (Commerce)</option>
+              <option value="General">සාමාන්‍ය දැනීම (General)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>District</label><input type="text" id="nt-dist" class="form-control" placeholder="e.g. Galle" required /></div>
+          <div class="form-group"><label>Qualifications</label><input type="text" id="nt-qual" class="form-control" placeholder="e.g. B.Sc. (Hons)" required /></div>
+          <div class="form-group"><label>Contact / Class Info</label><input type="text" id="nt-contact" class="form-control" placeholder="Phone / Online Class" required /></div>
+          <div class="form-group"><label>Rating (1-5)</label><input type="number" step="0.1" min="1" max="5" id="nt-rate" class="form-control tabular-nums" value="4.9" required /></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Teacher</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Registered Students (Delete Available)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Photo</th><th>Ref</th><th>Name</th><th>Grade</th><th>Free GK</th><th>Paid MCQ</th><th>Final MCQ</th><th>Last Subject</th><th>Status</th><th>Delete</th></tr></thead>
+          <tbody id="adm-students-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="floating-actions">
+  <button class="chat-toggle-btn" onclick="toggleChatbot()">Auto Chat Bot</button>
+  <a href="https://wa.me/94719929453?text=Hello%20NAVITHYA%20NANASALA%2C%20I%20need%20help!" target="_blank" rel="noopener noreferrer" class="wa-float-btn" title="Chat on WhatsApp: 0719929453">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="white">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.75A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.58 18.42c-.32.9-1.85 1.72-2.55 1.82-.68.1-1.53.14-2.47-.16-.57-.18-1.3-.43-2.23-.84-3.93-1.7-6.5-5.67-6.7-5.93-.2-.26-1.6-2.12-1.6-4.05 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.42-.39.65-.2.23-.41.51-.59.68-.2.19-.4.4-.17.79.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.75 3.16 1.95.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.32.88-.19.36.13 2.27 1.07 2.66 1.27.39.2.65.3.75.46.1.16.1.94-.22 1.84z"/>
+    </svg>
+  </a>
+</div>
+
+<div class="chatbot-window hidden" id="chatbot-window">
+  <div class="chat-header">
+    <div>
+      <strong style="font-size:0.92rem;">නවිත්‍යා Auto Assistant</strong>
+      <div style="font-size:0.72rem; color:#fcd34d;">NAVITHYA NANASALA · Galle</div>
+    </div>
+    <button onclick="toggleChatbot()" style="background:none; border:none; color:#fff; font-size:1.2rem; cursor:pointer;">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg chat-bot">
+      ආයුබෝවන්! <strong>නවිත්‍යා නැනසල</strong> වෙත සාදරයෙන් පිළිගනිමු. ඔබට දැනගැනීමට අවශ්‍ය දේ පහතින් තෝරන්න හෝ Type කරන්න:
+    </div>
+  </div>
+  <div class="chat-chips">
+    <button class="chat-chip" onclick="sendChatPreset('ගාස්තු (Fees)?')">ගාස්තු (Fees)</button>
+    <button class="chat-chip" onclick="sendChatPreset('බැංකු ගිණුම (Bank)?')">බැංකු ගිණුම</button>
+    <button class="chat-chip" onclick="sendChatPreset('ලිපිනය සහ WhatsApp?')">ලිපිනය & Tel</button>
+    <button class="chat-chip" onclick="sendChatPreset('ලියාපදිංචි වෙන්නේ කොහොමද?')">Register</button>
+  </div>
+  <form class="chat-input-row" onsubmit="sendChatInput(event)">
+    <input type="text" id="chat-user-input" placeholder="ප්‍රශ්නයක් අසන්න..." autocomplete="off" />
+    <button type="submit" class="btn btn-primary" style="padding:6px 12px; font-size:0.85rem;">Send</button>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="info-modal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script type="module" src="firebase.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

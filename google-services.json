@@ -1,0 +1,27 @@
+{
+  "project_info": {
+    "project_number": "20630095675",
+    "project_id": "com-navithya",
+    "firebase_url": "https://com-navithya.firebaseapp.com",
+    "storage_bucket": "com-navithya.firebasestorage.app"
+  },
+  "web_app_config": {
+    "projectId": "com-navithya",
+    "appId": "1:20630095675:web:09d3bba70a54543458591e",
+    "apiKey": "AIzaSyBwRCQXILbIMjfbb-zhRXSRJXQHeKrxVkI",
+    "authDomain": "com-navithya.firebaseapp.com",
+    "firestoreDatabaseId": "ai-studio-navithyananasala-5d367260-3d75-4efe-a751-c141890e7d18",
+    "storageBucket": "com-navithya.firebasestorage.app",
+    "messagingSenderId": "20630095675",
+    "oAuthClientId": "20630095675-p9o88gmddlqot6ioshb5ovr1051lv0f9.apps.googleusercontent.com"
+  },
+  "hosting": {
+    "public": ".",
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
